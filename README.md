@@ -21,16 +21,18 @@ inspect and tweak them directly on the Switch, safely:
 
 ## Features
 
-Version 0.1 is **read-only**:
+Currently **read-only**:
 
 - [x] Pick a Switch user and open that user's FFX / FFX-2 save data
 - [x] Detect each save file and tell the two games apart
 - [x] Check each save's integrity (checksum)
+- [x] Choose which save to work on (the game is recognised from the file name)
+- [x] Save info: game, slot, Gil and play time
 - [x] Export a full backup to the SD card, verified byte for byte
 
 ## Roadmap
 
-1. **Save info** — show details such as Gil and play time for each save.
+1. **More save info** — more details beyond Gil and play time.
 2. **Gil and item editing** — for both games. The edited save is written as a new slot
    for you to import with JKSV; direct import comes later, once it has been proven safe.
 3. **Better interface** — a proper Switch-style UI with controller navigation and a backup manager.
@@ -53,9 +55,11 @@ Version 0.1 is **read-only**:
 
 1. Close the game completely, then launch **FFX Save Manager** from the homebrew menu.
 2. Select your user.
-3. The app lists your save files and whether each one checks out.
-4. Press **A** to export a backup. It is saved on the SD card under
+3. The app lists your save files and whether each one checks out. Move with **Up/Down**
+   and press **A** to select the save to work on. Its Gil, play time and details appear below.
+4. Press **-** to back up all saves. The backup is saved on the SD card under
    `switch/ffxsm/backups/`.
+5. Press **B** to go back to the user list.
 
 ## License
 
