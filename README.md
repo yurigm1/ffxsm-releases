@@ -1,7 +1,7 @@
 # FFX / FFX-2 HD Save Manager — Releases
 
 A homebrew save manager for **Final Fantasy X HD Remaster** and **Final Fantasy X-2 HD Remaster**
-on a hacked Nintendo Switch. It runs straight on the console, with no PC or web tool needed.
+on a modded Nintendo Switch (custom firmware). It runs straight on the console, with no PC or web tool needed.
 
 This repository only hosts the downloads. Grab the latest `ffxsm.nro` from the
 [Releases](../../releases) page, or let [sphaira](https://github.com/ITotalJustice/sphaira)
