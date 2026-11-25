@@ -21,20 +21,22 @@ inspect and tweak them directly on the Switch, safely:
 
 ## Features
 
-Currently **read-only**:
+Your real save data is **never written** by the app. Current features:
 
 - [x] Pick a Switch user and open that user's FFX / FFX-2 save data
 - [x] Detect each save file and tell the two games apart
 - [x] Check each save's integrity (checksum)
 - [x] Choose which save to work on (the game is recognised from the file name)
 - [x] Save info: game, slot, Gil and play time
+- [x] Edit **Gil** and **item quantities** (FFX and FFX-2)
+- [x] Write the edited save as a **new slot** inside a ZIP you import with JKSV
 - [x] Export a full backup to the SD card, verified byte for byte
 
 ## Roadmap
 
 1. **More save info** — more details beyond Gil and play time.
-2. **Gil and item editing** — for both games. The edited save is written as a new slot
-   for you to import with JKSV; direct import comes later, once it has been proven safe.
+2. **Direct import** — writing the new slot straight into the save data, once the JKSV
+   route has been proven safe.
 3. **Better interface** — a proper Switch-style UI with controller navigation and a backup manager.
 4. **Full editing** — characters, abilities, equipment, story progress and more, matching
    what the best community save editors offer today.
@@ -59,7 +61,14 @@ Currently **read-only**:
    and press **A** to select the save to work on. Its Gil, play time and details appear below.
 4. Press **-** to back up all saves. The backup is saved on the SD card under
    `switch/ffxsm/backups/`.
-5. Press **B** to go back to the user list.
+5. With a save selected: **Y** edits Gil, **X** opens the item list (Left/Right change a
+   quantity by 1, L/R by 10, A types a value). Changes stay in memory until you write them.
+6. Press **+** to write the changes. The app creates a ZIP in `switch/ffxsm/modded/` that
+   contains all your save files plus the edited copy as the **next free slot** (for example
+   `ffx_005`). Existing slots are never overwritten.
+7. Import that ZIP with JKSV (copy it into JKSV's backup folder for the game, then restore it)
+   and load the new slot in the game.
+8. Press **B** to go back to the user list.
 
 ## License
 
