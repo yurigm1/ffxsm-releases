@@ -1,0 +1,11 @@
+{
+    "name": "FFX Save Manager",
+    "url": "https://github.com/yurigm1/ffxsm-releases",
+    "tag": "latest",
+    "assets": [
+        {
+            "name": "ffxsm.nro",
+            "path": "/switch/ffxsm/ffxsm.nro"
+        }
+    ]
+}
