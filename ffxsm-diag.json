@@ -1,0 +1,19 @@
+{
+    "name": "FFX Save Manager (diagnostics)",
+    "url": "https://github.com/yurigm1/ffxsm-releases",
+    "tag": "diag",
+    "assets": [
+        {
+            "name": "borealis_demo.nro",
+            "path": "/switch/borealis_demo/borealis_demo.nro"
+        },
+        {
+            "name": "ffxsm_bare.nro",
+            "path": "/switch/ffxsm_bare/ffxsm_bare.nro"
+        },
+        {
+            "name": "ffxsm_noacc.nro",
+            "path": "/switch/ffxsm_noacc/ffxsm_noacc.nro"
+        }
+    ]
+}
