@@ -4,16 +4,8 @@
     "tag": "diag",
     "assets": [
         {
-            "name": "borealis_demo.nro",
-            "path": "/switch/borealis_demo/borealis_demo.nro"
-        },
-        {
-            "name": "ffxsm_bare.nro",
-            "path": "/switch/ffxsm_bare/ffxsm_bare.nro"
-        },
-        {
-            "name": "ffxsm_noacc.nro",
-            "path": "/switch/ffxsm_noacc/ffxsm_noacc.nro"
+            "name": "ffxsm-diag.zip",
+            "path": "/switch/ffxsm-diag"
         }
     ]
 }
