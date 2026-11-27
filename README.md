@@ -12,34 +12,32 @@ keep it up to date for you (see below).
 
 ## What it is for
 
-The long-term goal is a single app that understands the saves of both games and lets you
-inspect and tweak them directly on the Switch, safely:
+One app that understands the saves of both games and lets you inspect and tweak them directly on
+the Switch, safely:
 
-- It never overwrites an existing save. Edits are written as a **new slot**.
-- It always makes a verified backup first.
+- Every write to the game is preceded by a **verified backup zip of all saves** (JKSV-compatible).
+- The new data is verified before it is committed, and again after; any failure leaves the game untouched.
+- Everything is documented in **Mod history**, and most changes can be undone from there.
 - One app covers both FFX and FFX-2.
 
-## Features
+## Features (0.3.0)
 
-Your real save data is **never written** by the app. Current features:
-
-- [x] Pick a Switch user and open that user's FFX / FFX-2 save data
-- [x] Detect each save file and tell the two games apart
-- [x] Check each save's integrity (checksum)
-- [x] Choose which save to work on (the game is recognised from the file name)
-- [x] Save info: game, slot, Gil and play time
-- [x] Edit **Gil** and **item quantities** (FFX and FFX-2)
-- [x] Write the edited save as a **new slot** inside a ZIP you import with JKSV
-- [x] Export a full backup to the SD card, verified byte for byte
+- [x] Pick a Switch user and open that user's FFX / FFX-2 saves; slots grouped and sorted
+- [x] Save info: game, slot, Gil, play time; checksum check
+- [x] Edit **Gil** (FFX limit 9.999.999) and **item quantities** (A types a value, L/R +-1, ZL/ZR +-10)
+- [x] **Save mode**: `safe` (zip for JKSV, default), `override` (replace the slot in the game) or `append`
+      (add as the next free slot). Selectable in the app; stored in `config.json`
+- [x] **Delete** a slot from the game (with backup and confirmation)
+- [x] **Back up all saves** to `switch/ffxsm/backups/<title id>/<user>/`
+- [x] **Restore** tab: restore a whole backup zip or one file; warns before overwriting a different
+      file and can restore it **as a new slot** instead
+- [x] **Mod history**: a record of every change (also failed ones), each with **RESTORE THIS** to undo it
+- [x] Optional **diagnostics upload** (crash reports and log) to a GitHub repo you own, via `config.json`
 
 ## Roadmap
 
-1. **More save info** — more details beyond Gil and play time.
-2. **Direct import** — writing the new slot straight into the save data, once the JKSV
-   route has been proven safe.
-3. **Better interface** — a proper Switch-style UI with controller navigation and a backup manager.
-4. **Full editing** — characters, abilities, equipment, story progress and more, matching
-   what the best community save editors offer today.
+1. **More editing** — item type per slot, characters, equipment, abilities, key items and more.
+2. **Story / progress data** — what the best community save editors offer today.
 
 ## Install
 
@@ -55,20 +53,17 @@ Your real save data is **never written** by the app. Current features:
 
 ## Using it
 
-1. Close the game completely, then launch **FFX Save Manager** from the homebrew menu.
-2. Select your user.
-3. The app lists your save files and whether each one checks out. Move with **Up/Down**
-   and press **A** to select the save to work on. Its Gil, play time and details appear below.
-4. Press **-** to back up all saves. The backup is saved on the SD card under
-   `switch/ffxsm/backups/`.
-5. With a save selected: **Y** edits Gil, **X** opens the item list (Left/Right change a
-   quantity by 1, L/R by 10, A types a value). Changes stay in memory until you write them.
-6. Press **+** to write the changes. The app creates a ZIP in `switch/ffxsm/modded/` that
-   contains all your save files plus the edited copy as the **next free slot** (for example
-   `ffx_005`). Existing slots are never overwritten.
-7. Import that ZIP with JKSV (copy it into JKSV's backup folder for the game, then restore it)
-   and load the new slot in the game.
-8. Press **B** to go back to the user list.
+1. Close the game completely, then launch **FFX Save Manager** from the homebrew menu
+  .
+2. **Saves** tab: pick the user, then a save. Edit Gil and items, then use the write row. Depending on
+   the save mode it writes a zip (safe), replaces the slot (override) or adds a new one (append).
+3. **Mod history**: open a record to see what changed; the top entry undoes it when possible.
+4. **Restore**: choose a backup zip, then restore everything or a single file.
+5. Optional: copy `config.example.json` to `sdmc:/switch/ffxsm/config.json` for the save mode or the
+   diagnostics upload. The file is never needed.
+
+> Direct writes (override / append / delete / restore) change the real save data. They follow
+> backup -> verify -> commit -> verify, but keep your own JKSV backup too.
 
 ## License
 
