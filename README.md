@@ -28,7 +28,7 @@ the Switch, safely:
 - [x] **Save mode**: `safe` (zip for JKSV, default), `override` (replace the slot in the game) or `append`
       (add as the next free slot). Selectable in the app; stored in `config.json`
 - [x] **Delete** a slot from the game (with backup and confirmation)
-- [x] **Back up all saves** to `switch/ffxsm/backups/<title id>/<user>/`
+- [x] **Back up all saves** to `switch/ffsm/ffxsm/backups/<title id>/<user>/`
 - [x] **Restore** tab: restore a whole backup zip or one file; warns before overwriting a different
       file and can restore it **as a new slot** instead
 - [x] **Mod history**: a record of every change (also failed ones), each with **RESTORE THIS** to undo it
@@ -46,10 +46,10 @@ the Switch, safely:
 1. Download [`ffxsm.json`](ffxsm.json) and copy it to `sdmc:/config/sphaira/github/ffxsm.json`
    on your SD card.
 2. Open sphaira, go to the GitHub menu and select **FFX Save Manager**.
-3. Pick the latest release. The app installs to `/switch/ffxsm/ffxsm.nro`.
+3. Pick the latest release. The app installs to `/switch/ffsm/ffxsm.nro`.
 
 **Manually:** download `ffxsm.nro` from the latest release and copy it to
-`sdmc:/switch/ffxsm/`. Launch it from the homebrew menu.
+`sdmc:/switch/ffsm/ffxsm/`. Launch it from the homebrew menu.
 
 ## Using it
 
@@ -59,7 +59,7 @@ the Switch, safely:
    the save mode it writes a zip (safe), replaces the slot (override) or adds a new one (append).
 3. **Mod history**: open a record to see what changed; the top entry undoes it when possible.
 4. **Restore**: choose a backup zip, then restore everything or a single file.
-5. Optional: copy `config.example.json` to `sdmc:/switch/ffxsm/config.json` for the save mode or the
+5. Optional: copy `config.example.json` to `sdmc:/switch/ffsm/ffxsm/config.json` for the save mode or the
    diagnostics upload. The file is never needed.
 
 > Direct writes (override / append / delete / restore) change the real save data. They follow
