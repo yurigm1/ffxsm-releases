@@ -3,9 +3,9 @@
 A homebrew save manager for **Final Fantasy X HD Remaster** and **Final Fantasy X-2 HD Remaster**
 on a modded Nintendo Switch (custom firmware). It runs straight on the console, with no PC or web tool needed.
 
-This repository only hosts the downloads. Grab the latest `ffxsm.nro` from the
-[Releases](../../releases) page, or let [sphaira](https://github.com/ITotalJustice/sphaira)
-keep it up to date for you (see below).
+This repository only hosts the downloads. The easiest way to get and update it is **[FFSM Hub](https://github.com/yurigm1/ffsm-hub-releases)**,
+one app that installs and updates every FFSM save manager. You can also get the latest `ffxsm.nro` from the
+[Releases](../../releases) page, or let [sphaira](https://github.com/ITotalJustice/sphaira) download it (see below).
 
 > **Unofficial fan project.** Not affiliated with or endorsed by Square Enix or Nintendo.
 > Always keep your own backups. Use at your own risk.
@@ -20,7 +20,7 @@ the Switch, safely:
 - Everything is documented in **Mod history**, and most changes can be undone from there.
 - One app covers both FFX and FFX-2.
 
-## Features (0.3.0)
+## Features (1.0.0)
 
 - [x] Pick a Switch user and open that user's FFX / FFX-2 saves; slots grouped and sorted
 - [x] Save info: game, slot, Gil, play time; checksum check
@@ -41,15 +41,20 @@ the Switch, safely:
 
 ## Install
 
-**With sphaira (recommended)** — get automatic updates:
+**With FFSM Hub (recommended):** install [FFSM Hub](https://github.com/yurigm1/ffsm-hub-releases) once, open it and pick
+**FFX Save Manager** to install or update it (stable and test builds, with checks before anything is written).
 
-1. Download [`ffxsm.json`](ffxsm.json) and copy it to `sdmc:/config/sphaira/github/ffxsm.json`
-   on your SD card.
-2. Open sphaira, go to the GitHub menu and select **FFX Save Manager**.
-3. Pick the latest release. The app installs to `/switch/ffsm/ffxsm.nro`.
+**Alternative, with sphaira's GitHub downloads:**
 
-**Manually:** download `ffxsm.nro` from the latest release and copy it to
-`sdmc:/switch/ffsm/ffxsm/`. Launch it from the homebrew menu.
+1. Download [`ffxsm.json`](ffxsm.json) and copy it to `sdmc:/config/sphaira/github/ffxsm.json` on your SD card.
+2. Open sphaira, go to the GitHub menu and select **FFX Save Manager**, then the latest release.
+3. The app installs to `/switch/ffsm/ffxsm.nro`.
+
+**Manually:** download `ffxsm.nro` from the latest release and copy it to `sdmc:/switch/ffsm/`. Launch it from the homebrew menu.
+
+**Test builds** (not stable): [`ffxsm-dev.json`](ffxsm-dev.json) installs the rolling dev build to `/switch/ffsm/`,
+[`ffxsm-diag.json`](ffxsm-diag.json) the diagnostic binaries to `/switch/ffsm/` (alternatives to the hub's test channels).
+All channels share the data folder `sdmc:/switch/ffsm/ffxsm/` (config, backups, history, logs).
 
 ## Using it
 
