@@ -20,7 +20,7 @@ the Switch, safely:
 - Everything is documented in **Mod history**, and most changes can be undone from there.
 - One app covers both FFX and FFX-2.
 
-## Features (1.0.0)
+## Features
 
 - [x] Pick a Switch user and open that user's FFX / FFX-2 saves; slots grouped and sorted
 - [x] Save info: game, slot, Gil, play time; checksum check
@@ -32,7 +32,8 @@ the Switch, safely:
 - [x] **Restore** tab: restore a whole backup zip or one file; warns before overwriting a different
       file and can restore it **as a new slot** instead
 - [x] **Mod history**: a record of every change (also failed ones), each with **RESTORE THIS** to undo it
-- [x] Optional **diagnostics upload** (crash reports and log) to a GitHub repo you own, via `config.json`
+- [x] Optional **Diagnostics**: send a report to the maintainer's relay service, or save it to the SD card (see
+      "Diagnostics and privacy")
 
 ## Roadmap
 
@@ -64,12 +65,22 @@ All channels share the data folder `sdmc:/switch/ffsm/ffxsm/` (config, backups, 
    the save mode it writes a zip (safe), replaces the slot (override) or adds a new one (append).
 3. **Mod history**: open a record to see what changed; the top entry undoes it when possible.
 4. **Restore**: choose a backup zip, then restore everything or a single file.
-5. Optional: copy `config.example.json` to `sdmc:/switch/ffsm/ffxsm/config.json` for the save mode or the
-   diagnostics upload. The file is never needed.
+5. Optional: copy `config.example.json` to `sdmc:/switch/ffsm/ffxsm/config.json` for the save mode (the developer
+   diagnostics flow also needs it). The file is never needed.
 
 > Direct writes (override / append / delete / restore) change the real save data. They follow
 > backup -> verify -> commit -> verify, but keep your own JKSV backup too.
 
+## Diagnostics and privacy
+
+The **Diagnostics** tab is always available. "Send diagnostics" uploads one zip to the maintainer's relay service. It
+contains: the app version, the firmware version, Atmosphere crash and fatal reports of the **last 24 hours** (those
+folders can also hold reports of other homebrew), the app log, and which supported games are installed (with their
+update and save status). **Screenshots and save files are opt-in** (two toggles, off by default), and the e-mail address
+is **optional**. Nothing else is read. The relay keeps a report for 60 days; only the developer can read it. If the
+upload fails, the app saves the same zip to the SD card and shows the path, so you can attach it to an issue instead.
+The app never shows the private issue URL.
+
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
