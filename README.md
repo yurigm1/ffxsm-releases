@@ -3,7 +3,7 @@
 A homebrew save manager for **Final Fantasy X HD Remaster** and **Final Fantasy X-2 HD Remaster**
 on a modded Nintendo Switch (custom firmware). It runs straight on the console, with no PC or web tool needed.
 
-This repository only hosts the downloads. The easiest way to get and update it is **[FFSM Hub](https://github.com/yurigm1/ffsm-hub-releases)**,
+This repository hosts the downloads ([Releases](../../releases)) and the source code (see "Build from source" below). The easiest way to get and update it is **[FFSM Hub](https://github.com/yurigm1/ffsm-hub-releases)**,
 one app that installs and updates every FFSM save manager. You can also get the latest `ffxsm.nro` from the
 [Releases](../../releases) page, or let [sphaira](https://github.com/ITotalJustice/sphaira) download it (see below).
 
@@ -81,6 +81,46 @@ is **optional**. Nothing else is read. The relay keeps a report for 60 days; onl
 upload fails, the app saves the same zip to the SD card and shows the path, so you can attach it to an issue instead.
 The app never shows the private issue URL.
 
+
+## About the source
+
+**FFX Save Manager** is a homebrew save manager for **Final Fantasy X HD Remaster** and **Final Fantasy X-2 HD Remaster**
+on a modded Nintendo Switch (custom firmware). This is an **unofficial fan project**: not affiliated with or endorsed by
+Square Enix or Nintendo, not for profit.
+
+This repository holds the source and the downloads. The private workspace of the maintainer (research notes, the owner's
+saves and the data tables below) is not part of it.
+
+## Build from source
+
+The app is built with the devkitPro Docker image (no host install needed):
+
+```
+scripts/ui-build.sh switch 1.2.0     # the NRO, with the devkitpro/devkita64 image
+scripts/ui-build.sh pc               # a PC preview (GLFW + OpenGL), needs scripts/pc-image.sh once
+```
+
+`scripts/ui-build.sh` and the other scripts read the project identity from `project.conf`. Host tests (native g++):
+`make -f Makefile.host test`.
+
+**What is not included.** The FFX-2 item names, story flags and collections/abilities rows, and the Last Mission item
+descriptions, are private inputs (`game/generated/item_names_ffx2.inc`, `ffx2_collect.inc`, `ffx2_story.inc`,
+`lastmission_desc.inc`). They were researched from community save editors that the maintainer may not redistribute, or
+transcribed from the game. The code includes them only when they are present: without them the app builds and runs, FFX-2
+items show as `Item 0x....`, the story screen has no flags and the Last Mission descriptions are empty. The maintainer
+regenerates them from the game's own data (docs in the private repo); a builder can supply their own tables with the same
+file names. Because this checkout has no owner save fixtures, `make -f Makefile.host test` builds and runs only the
+framework tests (`game/lite.mk` sets `LITE=1`); add your own JKSV export under `tests/fixtures/saves/` to run the game
+tests too.
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+The code in this repository is licensed under the **MIT License**, see [LICENSE](LICENSE). Third-party components keep
+their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Acknowledgements
+
+- [RyudoSynbios/game-tools-collection](https://github.com/RyudoSynbios/game-tools-collection) (MIT, Copyright (c)
+  RyudoSynbios): the FFX item names, key items, equipment, abilities, events, Blitzball and Sphere Grid tables and
+  several offsets.
+- The community save editors used to cross-check the FFX-2 layout. Their data tables are not included.
